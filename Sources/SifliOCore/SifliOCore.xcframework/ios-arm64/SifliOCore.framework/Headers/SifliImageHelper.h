@@ -12,6 +12,13 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+typedef NS_ENUM(NSUInteger, SFImageContentMode) {
+    ///缩放 调整 并填充，允许裁剪以适配比例
+    SFImageContentModeScaleAspectFill = 0,
+    ///缩放调整自适应，不裁剪，允许添加黑边以适配比例
+    SFImageContentModeScaleAspectFit = 1,
+};
+
 /// 视频/图像投屏的转换协议。这个协议需要专门的图像库SifliImageLib.framework实现。
 @protocol SifliImageHelper <NSObject>
 @optional
@@ -26,7 +33,15 @@ NS_ASSUME_NONNULL_BEGIN
 /// - Parameter image: 图像数据
 - (NSData *)makeI420WithImage:(UIImage *)image;
 - (SifliVideoYuvFrame *)makeI420WithVideoFrame:(CMSampleBufferRef)sample;
+
+/// 将视频帧转为YUV I420
+/// - Parameters:
+///   - sample: 视频帧
+///   - size: 目标尺寸，便于提前缩放提升编码效率
+- (SifliVideoYuvFrame *)makeI420WithVideoFrame:(CMSampleBufferRef)sample scaleSize:(CGSize)size;
+
 - (SifliVideoYuvFrame *)makeI420WithPixelFrame:(CVPixelBufferRef)sample;
+- (SifliVideoYuvFrame *)makeI420WithPixelFrame:(CVPixelBufferRef)sample scaleSize:(CGSize)size;
 
 
 /// 将YUV I420数据转为jpeg.
@@ -41,6 +56,7 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - rotation: 旋转方向 0,90,180,270
 ///   - isMirror: 是否水平镜像
 ///   - quality: jpeg质量参数0~1
+///   - imageContentMode 图像模式 0 ScaleAspectFill,1 ScaleAspectFit
 - (NSData *)processToJpegWithI420:(NSData *)srcI420
                          srcWidth:(uint32_t)srcWidth
                         srcHeight:(uint32_t)srcHeight
@@ -48,7 +64,8 @@ NS_ASSUME_NONNULL_BEGIN
                         dstHeight:(uint32_t)dstHeight
                          rotation:(int)rotation
                          isMirror:(BOOL)isMirror
-                          quality:(float)quality;
+                          quality:(float)quality
+                          imageContentMode:(SFImageContentMode)imageContentMode;
 
 @end
 

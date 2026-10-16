@@ -18,7 +18,8 @@ NS_ASSUME_NONNULL_BEGIN
 ///2.1.1 地图导航投屏支持相关的优化，增加图像编码协议，网络层优化
 ///2.2.1 socket 内核升级为POSIX
 ///2.2.2 ble写入方式优化
-static NSString * const kOCoreVersion = @"2.2.2";
+///2.2.3 图像接口增加缩放模式
+static NSString * const kOCoreVersion = @"2.2.3";
 
 typedef NS_ENUM(NSUInteger, SFBleShellStatus) {
     //空闲
