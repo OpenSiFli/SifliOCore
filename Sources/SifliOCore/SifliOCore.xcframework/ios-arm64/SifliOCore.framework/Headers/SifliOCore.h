@@ -40,4 +40,6 @@ FOUNDATION_EXPORT const unsigned char SifliOCoreVersionString[];
 #import <SifliOCore/SifliImageHelper.h>
 #import <SifliOCore/SifliVideoYuvFrame.h>
 #import <SifliOCore/ManufacturerDataHelper.h>
+#import <SifliOCore/SFLogInterface.h>
+#import <SifliOCore/SifliImageObjectHelper.h>
 //#import <SifliOCore/NSData+Sumary.h>

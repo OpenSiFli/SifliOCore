@@ -6,6 +6,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <SifliOCore/SFLogInterface.h>
 
 NS_ASSUME_NONNULL_BEGIN
 @class SFZipHelper;
@@ -35,6 +36,9 @@ NS_ASSUME_NONNULL_BEGIN
 + (SFZipHelper *)shared;
 - (BOOL)unzipFileAtPath:(NSString *)path toDestination:(NSString *)destination;
 - (BOOL)zipFolder:(NSString *)dir toDestination:(NSString *)destination;
+
+/// 获取日志接口。用于dynamic library使用，避免符号冲突
+- (id<SFLogInterface>)getDynLog;
 @end
 
 NS_ASSUME_NONNULL_END

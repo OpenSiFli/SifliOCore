@@ -27,6 +27,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)bleCoreManager:(SFBleCoreManager *)manager characteristic:(CBCharacteristic *) characteristic didUpdateValue:(NSData *) value;
 //收到数据
 - (void)bleCoreManager:(SFBleCoreManager *)manager didWriteValue:(CBCharacteristic *) characteristic error:(NSError *)error;
+//列表数据写完
+- (void)bleCoreManagerOnListDataWriteDone;
 
 @end
 

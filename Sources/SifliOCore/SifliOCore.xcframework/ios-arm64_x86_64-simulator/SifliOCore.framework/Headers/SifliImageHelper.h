@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 #import <AVFoundation/AVFoundation.h>
 #import <SifliOCore/SifliVideoYuvFrame.h>
+#import <SifliOCore/SifliImageObjectHelper.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -21,7 +22,12 @@ typedef NS_ENUM(NSUInteger, SFImageContentMode) {
 
 /// 视频/图像投屏的转换协议。这个协议需要专门的图像库SifliImageLib.framework实现。
 @protocol SifliImageHelper <NSObject>
-@optional
+
+/// 注入日志对象，在一些动态库中不能直接使用SFLog,可能符号冲突
+/// - Parameter helper: 对象接口，它上面提供日志调用和对象创建方法.
+- (void)injectObjectHelper:(SifliImageObjectHelper *)helper;
+/// 获取版本号字符串
+- (NSString *)version;
 /// 将UIImage 转为jpeg数据
 /// - Parameters:
 ///   - quality: jpeg 质量

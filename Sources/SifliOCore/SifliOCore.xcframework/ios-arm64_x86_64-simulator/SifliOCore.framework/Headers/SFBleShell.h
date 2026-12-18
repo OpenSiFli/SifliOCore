@@ -43,6 +43,10 @@ NS_ASSUME_NONNULL_BEGIN
 ///设置blecore的委托到自身，避免多模块工作冲突。
 - (void)updateBleCoreDelegateToSelf;
 
+- (void)preConnectWithIdentifier:(NSString *)identifier;
+- (BOOL)disconnectIfIdentifierChanged:(NSString *)newIdentifier;
+- (BOOL)getIsPreConnecting;
+
 @end
 
 NS_ASSUME_NONNULL_END

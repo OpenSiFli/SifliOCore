@@ -19,7 +19,11 @@ NS_ASSUME_NONNULL_BEGIN
 ///2.2.1 socket 内核升级为POSIX
 ///2.2.2 ble写入方式优化
 ///2.2.3 图像接口增加缩放模式
-static NSString * const kOCoreVersion = @"2.2.3";
+///2.2.4 增加GATT over BR EDR支持
+///2.2.5 增加preConnect,连接的identifier改变时重连。
+///2.2.6 SFBleShell 增加 onSocketWriteDone
+///2.2.7 和dynamic library之间被依赖时规避静态连接
+static NSString * const kOCoreVersion = @"2.2.7";
 
 typedef NS_ENUM(NSUInteger, SFBleShellStatus) {
     //空闲
@@ -32,7 +36,9 @@ typedef NS_ENUM(NSUInteger, SFBleShellStatus) {
     SFBleShellStatusModuleWorking = 3,
     SFBleShellStatusSocketServerListening = 4,
     ///当socket server模式时，客户端加入后进入该状态
-    SFBleShellStatusSocketClientConnected = 5
+    SFBleShellStatusSocketClientConnected = 5,
+    ///握手成功，前置连接的时候，没有module，回回调这个。
+    SFBleShellStatusHandShaked = 6
 };
 
 typedef NS_ENUM(NSUInteger, SFTransmissionMode) {
