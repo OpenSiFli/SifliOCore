@@ -23,7 +23,8 @@ NS_ASSUME_NONNULL_BEGIN
 ///2.2.5 增加preConnect,连接的identifier改变时重连。
 ///2.2.6 SFBleShell 增加 onSocketWriteDone
 ///2.2.7 和dynamic library之间被依赖时规避静态连接
-static NSString * const kOCoreVersion = @"2.2.7";
+///2.2.8 保持最低支持iOS13.0
+static NSString * const kOCoreVersion = @"2.2.8";
 
 typedef NS_ENUM(NSUInteger, SFBleShellStatus) {
     //空闲

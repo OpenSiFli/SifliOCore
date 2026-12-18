@@ -7,7 +7,7 @@ import PackageDescription
 let package = Package(
     name: "SifliOCore",
     platforms: [
-        .iOS(.v15),
+        .iOS(.v13),
         .macOS(.v10_15)
     ],
     products: [
